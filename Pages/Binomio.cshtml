@@ -1,0 +1,49 @@
+﻿@page
+@model EjerciciosRazor.Pages.BinomioModel
+
+<h1>Evaluar Binomio</h1>
+
+<p>Expresión: (ax + by)<sup>n</sup></p>
+
+<form method="post">
+
+    <label>a:</label>
+    <input type="number" asp-for="A" />
+    <br /><br />
+
+    <label>x:</label>
+    <input type="number" asp-for="X" />
+    <br /><br />
+
+    <label>b:</label>
+    <input type="number" asp-for="B" />
+    <br /><br />
+
+    <label>y:</label>
+    <input type="number" asp-for="Y" />
+    <br /><br />
+
+    <label>n:</label>
+    <input type="number" asp-for="N" />
+    <br /><br />
+
+    <button type="submit">Calcular</button>
+
+</form>
+
+@if (Model.Calculado)
+{
+    <h2>Resultado</h2>
+
+    <p>
+        (@Model.A x @Model.X + @Model.B x @Model.Y)<sup>@Model.N</sup>
+        =
+        @Model.Resultado
+    </p>
+
+    <h2>Procedimiento</h2>
+
+    <p>
+        @Html.Raw(Model.Procedimiento)
+    </p>
+}

@@ -1,0 +1,29 @@
+﻿@page
+@model EjerciciosRazor.Pages.CesarModel
+
+<h1>Cifrado César</h1>
+
+<form method="post">
+    <label>Mensaje:</label>
+    <input type="text" asp-for="Mensaje" />
+    <br /><br />
+
+    <label>Valor de n:</label>
+    <input type="number" asp-for="N" />
+    <br /><br />
+
+    <label>Acción:</label>
+    <select asp-for="Accion">
+        <option value="codificar">Codificar</option>
+        <option value="decodificar">Decodificar</option>
+    </select>
+    <br /><br />
+
+    <button type="submit">Procesar</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Resultado))
+{
+    <h2>Resultado</h2>
+    <p>@Model.Resultado</p>
+}

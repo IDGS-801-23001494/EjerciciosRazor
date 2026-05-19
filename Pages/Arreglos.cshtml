@@ -1,0 +1,32 @@
+﻿@page
+@model EjerciciosRazor.Pages.ArreglosModel
+
+<h1>Arreglos Aleatorios</h1>
+
+<h2>Arreglo Original</h2>
+
+<p>
+    @foreach (var numero in Model.Numeros)
+    {
+        @numero
+        <span> </span>
+    }
+</p>
+
+<h2>Arreglo Ordenado</h2>
+
+<p>
+    @foreach (var numero in Model.NumerosOrdenados)
+    {
+        @numero
+        <span> </span>
+    }
+</p>
+
+<h3>Suma: @Model.Suma</h3>
+
+<h3>Promedio: @Model.Promedio</h3>
+
+<h3>Moda: @Model.Moda</h3>
+
+<h3>Mediana: @Model.Mediana</h3>
